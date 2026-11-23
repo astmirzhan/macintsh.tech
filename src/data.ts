@@ -18,7 +18,7 @@ export interface WinConfig {
   zoomable: boolean;
 }
 
-export const EMAIL = 'mysyrgalievm@gmail.com';
+export const EMAIL = 'myssyrgaliyevm@gmail.com';
 export const CV_URL = '/Mirzhan_Myssyrgaliyev_CV.pdf';
 export const GITHUB_URL = 'https://github.com/astmirzhan';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/mirzhan-myssyrgaliyev/';
