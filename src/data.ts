@@ -6,7 +6,8 @@ export type WinId =
   | 'hackathons'
   | 'background'
   | 'contact'
-  | 'trash';
+  | 'trash'
+  | 'app';
 
 export interface WinConfig {
   title: string;
@@ -32,9 +33,15 @@ export const WINDOWS: Record<WinId, WinConfig> = {
   background: { title: 'Background', width: 520, x: 0.22, y: 0.1, zoomable: true },
   contact: { title: 'Contact', width: 480, x: 0.36, y: 0.42, zoomable: false },
   trash: { title: 'Trash', width: 360, x: 0.58, y: 0.52, zoomable: true },
+  /** One window that shows the live site of whichever project was opened. */
+  app: { title: 'App', width: 1100, x: 0.16, y: 0.02, zoomable: true },
 };
 
 export const WIN_IDS = Object.keys(WINDOWS) as WinId[];
+
+/** Windows that have a desktop icon (the app window opens from a project card). */
+export type IconId = Exclude<WinId, 'app'>;
+export const ICON_IDS = WIN_IDS.filter((id): id is IconId => id !== 'app');
 
 export const isWinId = (value: string): value is WinId => value in WINDOWS;
 
@@ -68,6 +75,8 @@ export interface Project {
   /** Cover: a custom one by key, or a generic pixel card with a label and chips. */
   art: { custom: 'k7' | 'arb' } | { tone: ArtTone; label: string; chips: string[] };
   links: Array<{ label: string; href: string }>;
+  /** Live site shown inside the app window; only for deployed projects that allow embedding. */
+  embed?: { name: string; url: string };
 }
 
 export const PROJECTS: Project[] = [
@@ -85,6 +94,7 @@ export const PROJECTS: Project[] = [
       'A travel PWA for tourists in Kazakhstan. Ask a verified local for help, show Kazakh phrases, use an SOS guide in airplane mode, and collect coins on routes for partner discounts.',
     tech: 'Órleu Hack 2026 · team of 3 · Go · PostgreSQL · React 19 · TypeScript · PWA · EN / RU / KZ',
     art: { tone: 'violet', label: 'TripDrip', chips: ['Qonaq', 'offline SOS', 'EN·RU·KZ'] },
+    embed: { name: 'TripDrip', url: 'https://tripdrip.macintsh.tech' },
     links: [
       { label: 'Live app ↗', href: 'https://tripdrip.macintsh.tech' },
       { label: 'Source ↗', href: 'https://github.com/astmirzhan/TripDrip' },
@@ -104,6 +114,7 @@ export const PROJECTS: Project[] = [
       'Turns a personal goal into a short quest. Pick three goals, get a quest map for your city, and meet people nearby starting the same thing. Co-op stages need a second person, so every badge is earned together.',
     tech: 'Business Cup 2.0 · 24h · Next.js 16 · React 19 · TypeScript · Supabase (RLS) · Stripe · Gemini · Vitest · Playwright',
     art: { custom: 'k7' },
+    embed: { name: 'K7', url: 'https://k7-indol.vercel.app' },
     links: [
       { label: 'Live app ↗', href: 'https://k7-indol.vercel.app' },
       { label: 'Source ↗', href: 'https://github.com/astmirzhan/K7' },

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
-import { CV_URL, WIN_IDS, WINDOWS, isWinId, type WinId } from './data';
+import { CV_URL, ICON_IDS, WIN_IDS, WINDOWS, isWinId, type IconId, type Project, type WinId } from './data';
 import { ICONS } from './icons';
 import { measureHidden, zoomRects } from './motion';
 import { Window, type WinState } from './Window';
 import { Boot } from './Boot';
-import { About, Background, Contact, Experience, Hackathons, Projects, Stack, Trash } from './windows/content';
+import { About, AppView, Background, Contact, Experience, Hackathons, Projects, Stack, Trash } from './windows/content';
 
 type Wins = Record<WinId, WinState>;
 
@@ -26,6 +26,7 @@ export function App() {
   const [booting, setBooting] = useState(false);
   const [session, setSession] = useState(0); // bumps on Restart to replay the terminal
   const [clock, setClock] = useState('');
+  const [appProject, setAppProject] = useState<Project | null>(null); // project shown in the app window
   const [mounted, setMounted] = useState(false); // false in the prerendered HTML and during hydration
 
   const winsRef = useRef(wins);
@@ -53,7 +54,7 @@ export function App() {
     zoomRects(src?.getBoundingClientRect() ?? null, el ? measureHidden(el) : null, () => {
       patch(id, { open: true, z: ++topZ.current });
       setActive(id);
-      setHash(id);
+      if (id !== 'app') setHash(id);
     });
   }, [focusWin]);
 
@@ -73,7 +74,12 @@ export function App() {
 
   const closeAll = () => WIN_IDS.forEach(closeWin);
 
-  const openAll = () => WIN_IDS.forEach((id, i) => setTimeout(() => openWin(id), i * 90));
+  const openAll = () => ICON_IDS.forEach((id, i) => setTimeout(() => openWin(id), i * 90));
+
+  const openApp = (project: Project, from?: Element | null) => {
+    setAppProject(project);
+    openWin('app', from);
+  };
 
   const restart = () => {
     setWins(initialWins());
@@ -96,11 +102,11 @@ export function App() {
     if (document.documentElement.hasAttribute('data-boot')) setBooting(true);
 
     const fromHash = location.hash.slice(1);
-    if (isWinId(fromHash) && fromHash !== 'about') openWin(fromHash);
+    if (isWinId(fromHash) && fromHash !== 'about' && fromHash !== 'app') openWin(fromHash);
 
     const onHash = () => {
       const id = location.hash.slice(1);
-      if (isWinId(id)) openWin(id);
+      if (isWinId(id) && id !== 'app') openWin(id);
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -136,13 +142,14 @@ export function App() {
 
   const content: Record<WinId, preact.JSX.Element> = {
     about: <About key={session} play={terminalPlays} onOpen={openWin} />,
-    projects: <Projects />,
+    projects: <Projects onOpenApp={openApp} />,
     experience: <Experience />,
     stack: <Stack />,
     hackathons: <Hackathons />,
     background: <Background />,
     contact: <Contact onShake={shakeContact} />,
     trash: <Trash />,
+    app: <AppView project={appProject} open={wins.app.open} />,
   };
 
   return (
@@ -165,7 +172,7 @@ export function App() {
         <h1 class="sr-only">Mirzhan Myssyrgaliyev, software engineer — portfolio</h1>
 
         <nav class="icons" aria-label="Desktop icons">
-          {WIN_IDS.filter((id) => id !== 'trash').map((id) => (
+          {ICON_IDS.filter((id) => id !== 'trash').map((id) => (
             <DesktopIcon key={id} id={id} open={wins[id].open} onOpen={openWin} iconEls={iconEls.current} />
           ))}
           <a class="icon" href={CV_URL}>
@@ -184,6 +191,7 @@ export function App() {
             state={wins[id]}
             active={active === id}
             alert={id === 'contact'}
+            title={id === 'app' && appProject?.embed ? `${appProject.embed.name}.app` : undefined}
             register={(wid, el) => (winEls.current[wid] = el)}
             onFocus={focusWin}
             onClose={closeWin}
@@ -204,7 +212,7 @@ function DesktopIcon({
   onOpen,
   iconEls,
 }: {
-  id: WinId;
+  id: IconId;
   open: boolean;
   onOpen: (id: WinId, from?: Element | null) => void;
   iconEls: Partial<Record<WinId, HTMLElement | null>>;

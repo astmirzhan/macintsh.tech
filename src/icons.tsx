@@ -1,10 +1,10 @@
 import type { JSX } from 'preact';
-import type { WinId } from './data';
+import type { IconId } from './data';
 
 const INK = '#111';
 
 /** Pixel-style desktop icons, kept inline so they paint with the HTML. */
-export const ICONS: Record<WinId | 'cv', () => JSX.Element> = {
+export const ICONS: Record<IconId | 'cv', () => JSX.Element> = {
   about: () => (
     <svg width="48" height="56" viewBox="0 0 24 28" aria-hidden="true" shape-rendering="crispEdges">
       <path d="M2 1h14l6 6v20H2z" fill="#fff" stroke={INK} stroke-width="2" />

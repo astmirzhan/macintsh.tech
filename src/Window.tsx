@@ -17,6 +17,8 @@ interface Props {
   state: WinState;
   active: boolean;
   alert?: boolean;
+  /** Overrides the configured title (the app window shows the project name). */
+  title?: string;
   children: ComponentChildren;
   register: (id: WinId, el: HTMLElement | null) => void;
   onFocus: (id: WinId) => void;
@@ -28,8 +30,8 @@ interface Props {
 /** Keeps at least part of the title bar on the desktop. */
 const KEEP_VISIBLE = 60;
 
-export function Window({ id, state, active, alert, children, register, onFocus, onClose, onToggleMax, onMove }: Props) {
-  const cfg = WINDOWS[id];
+export function Window({ id, state, active, alert, title, children, register, onFocus, onClose, onToggleMax, onMove }: Props) {
+  const cfg = { ...WINDOWS[id], title: title ?? WINDOWS[id].title };
   const drag = useRef<{ sx: number; sy: number; ox: number; oy: number } | null>(null);
   const el = useRef<HTMLElement | null>(null);
 

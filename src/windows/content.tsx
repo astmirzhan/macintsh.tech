@@ -100,7 +100,7 @@ function ProjectArt({ art }: { art: Project['art'] }) {
   );
 }
 
-export function Projects() {
+export function Projects({ onOpenApp }: { onOpenApp: (project: Project, from?: Element | null) => void }) {
   return (
     <>
       <div class="listhead">
@@ -115,6 +115,11 @@ export function Projects() {
             <p>{project.about}</p>
             <p class="tech">{project.tech}</p>
             <div class="links">
+              {project.embed && (
+                <button class="open-app" type="button" onClick={(e) => onOpenApp(project, e.currentTarget)}>
+                  Open ▸
+                </button>
+              )}
               {project.links.length === 0 && <span class="tech">Private · demo on request</span>}
               {project.links.map((link) => (
                 <a key={link.href} href={link.href} target="_blank" rel="noopener">
@@ -126,6 +131,29 @@ export function Projects() {
         ))}
       </div>
     </>
+  );
+}
+
+/** The live site of a deployed project, loaded only while its window is open. */
+export function AppView({ project, open }: { project: Project | null; open: boolean }) {
+  const embed = project?.embed;
+  if (!project || !embed) return <div class="content pad" />;
+  const source = project.links.find((link) => link.href.includes('github.com'));
+  return (
+    <div class="appview">
+      <div class="appbar">
+        <span class="addr">{embed.url.replace('https://', '')}</span>
+        <a href={embed.url} target="_blank" rel="noopener">
+          New tab ↗
+        </a>
+        {source && (
+          <a href={source.href} target="_blank" rel="noopener">
+            Source ↗
+          </a>
+        )}
+      </div>
+      {open && <iframe class="appframe" key={embed.url} src={embed.url} title={`${embed.name}, live app`} />}
+    </div>
   );
 }
 
