@@ -8,7 +8,9 @@ import {
   HACKATHONS,
   JOBS,
   LINKEDIN_URL,
+  PROJECTS,
   STACK,
+  type Project,
   TERMINAL_TEXT,
   type WinId,
 } from '../data';
@@ -66,55 +68,62 @@ export function About({ play, onOpen }: { play: boolean; onOpen: Open }) {
   );
 }
 
+function ProjectArt({ art }: { art: Project['art'] }) {
+  if ('custom' in art && art.custom === 'k7') {
+    return (
+      <div class="p-art k7" aria-hidden="true">
+        K7
+        <span style="left:10px;bottom:10px">01 goal</span>
+        <span style="left:42%;top:12px">02 co-op</span>
+        <span style="right:10px;bottom:22px">03 badge</span>
+      </div>
+    );
+  }
+  if ('custom' in art) {
+    return (
+      <div class="p-art arb" aria-hidden="true">
+        <div><span>"save": "Сақтау"</span><span>ok</span></div>
+        <div><span>"cancel": "Отмена"</span><span>ru?</span></div>
+        <div><span>"items": "{'{n}'} зат"</span><span>plural</span></div>
+      </div>
+    );
+  }
+  return (
+    <div class={`p-art gen ${art.tone}`} aria-hidden="true">
+      <strong>{art.label}</strong>
+      <div class="chips">
+        {art.chips.map((chip) => (
+          <span key={chip}>{chip}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Projects() {
   return (
     <>
       <div class="listhead">
-        <span>2 items</span>
-        <span>2026</span>
+        <span>{PROJECTS.length} items</span>
+        <span>2025–2026</span>
       </div>
       <div class="content projects">
-        <article class="project">
-          <div class="p-art k7" aria-hidden="true">
-            K7
-            <span style="left:10px;bottom:10px">01 goal</span>
-            <span style="left:42%;top:12px">02 co-op</span>
-            <span style="right:10px;bottom:22px">03 badge</span>
-          </div>
-          <h3>K7 — your goal is a quest</h3>
-          <p>
-            Turns a personal goal into a short quest. Pick three goals, get a quest map for your city, and meet
-            people nearby starting the same thing. Co-op stages need a second person, so every badge is earned
-            together.
-          </p>
-          <p class="tech">
-            Business Cup 2.0 · 24h · Next.js 16 · React 19 · TypeScript · Supabase (RLS) · Stripe · Gemini · Vitest ·
-            Playwright
-          </p>
-          <div class="links">
-            <a href="https://k7-indol.vercel.app" target="_blank" rel="noopener">
-              Live app ↗
-            </a>
-            <a href="https://github.com/astmirzhan/K7" target="_blank" rel="noopener">
-              Source ↗
-            </a>
-          </div>
-        </article>
-        <article class="project">
-          <div class="p-art arb" aria-hidden="true">
-            <div><span>"save": "Сақтау"</span><span>ok</span></div>
-            <div><span>"cancel": "Отмена"</span><span>ru?</span></div>
-            <div><span>"items": "{'{n}'} зат"</span><span>plural</span></div>
-          </div>
-          <h3>Qazaq Loc QA</h3>
-          <p>A localization QA tool for Kazakh ARB files, built by our team for the Grand Mobile case at Decentrathon 6.0.</p>
-          <p class="tech">Decentrathon 6.0 · Oct 2026 · team project</p>
-          <div class="links">
-            <a href="https://github.com/astmirzhan/Grand-Mobile-Decentrathon-6.0" target="_blank" rel="noopener">
-              Source ↗
-            </a>
-          </div>
-        </article>
+        {PROJECTS.map((project) => (
+          <article class="project" key={project.title}>
+            <ProjectArt art={project.art} />
+            <h3>{project.title}</h3>
+            <p>{project.about}</p>
+            <p class="tech">{project.tech}</p>
+            <div class="links">
+              {project.links.length === 0 && <span class="tech">Private · demo on request</span>}
+              {project.links.map((link) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noopener">
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
       </div>
     </>
   );

@@ -59,6 +59,127 @@ export const JOBS = [
   },
 ];
 
+export type ArtTone = 'lime' | 'lilac' | 'violet' | 'ink' | 'paper' | 'screen';
+
+export interface Project {
+  title: string;
+  about: string;
+  tech: string;
+  /** Cover: a custom one by key, or a generic pixel card with a label and chips. */
+  art: { custom: 'k7' | 'arb' } | { tone: ArtTone; label: string; chips: string[] };
+  links: Array<{ label: string; href: string }>;
+}
+
+export const PROJECTS: Project[] = [
+  {
+    title: 'Ayeka',
+    about:
+      'Face unlock and a Dynamic Island for the Mac notch: music, clipboard, shelf and calendar. Runs fully on-device. A live macOS app with its own site.',
+    tech: 'Swift · SwiftUI · macOS',
+    art: { tone: 'ink', label: 'Ayeka', chips: ['face unlock', 'notch', 'on-device'] },
+    links: [{ label: 'ayeka.app ↗', href: 'https://ayeka.app/' }],
+  },
+  {
+    title: 'TripDrip',
+    about:
+      'A travel PWA for tourists in Kazakhstan. Ask a verified local for help, show Kazakh phrases, use an SOS guide in airplane mode, and collect coins on routes for partner discounts.',
+    tech: 'Órleu Hack 2026 · team of 3 · Go · PostgreSQL · React 19 · TypeScript · PWA · EN / RU / KZ',
+    art: { tone: 'violet', label: 'TripDrip', chips: ['Qonaq', 'offline SOS', 'EN·RU·KZ'] },
+    links: [
+      { label: 'Live app ↗', href: 'https://tripdrip.macintsh.tech' },
+      { label: 'Source ↗', href: 'https://github.com/astmirzhan/TripDrip' },
+    ],
+  },
+  {
+    title: 'BCC Requirements Validator',
+    about:
+      'An AI agent that reviews a requirements document before development starts. It checks every requirement against ISO/IEC/IEEE 29148 and IEEE 830 and ties each defect to a line.',
+    tech: 'BCC-HUB × MNU FinTech Hackathon · Python · Gemini · local Ollama',
+    art: { tone: 'paper', label: 'Req ✓', chips: ['ISO 29148', '73 defects', 'verdict'] },
+    links: [{ label: 'Source & demo ↗', href: 'https://github.com/astmirzhan/BCC-Requirements-Validator' }],
+  },
+  {
+    title: 'K7 — your goal is a quest',
+    about:
+      'Turns a personal goal into a short quest. Pick three goals, get a quest map for your city, and meet people nearby starting the same thing. Co-op stages need a second person, so every badge is earned together.',
+    tech: 'Business Cup 2.0 · 24h · Next.js 16 · React 19 · TypeScript · Supabase (RLS) · Stripe · Gemini · Vitest · Playwright',
+    art: { custom: 'k7' },
+    links: [
+      { label: 'Live app ↗', href: 'https://k7-indol.vercel.app' },
+      { label: 'Source ↗', href: 'https://github.com/astmirzhan/K7' },
+    ],
+  },
+  {
+    title: 'Bloom',
+    about: 'Convert, crop, compress and share files on a Mac from a glass wheel. Free, offline and open source.',
+    tech: 'Swift · macOS · open source',
+    art: { tone: 'lilac', label: 'Bloom', chips: ['convert', 'crop', 'share'] },
+    links: [{ label: 'Source ↗', href: 'https://github.com/astmirzhan/Bloom' }],
+  },
+  {
+    title: 'Qazaq Loc QA',
+    about: 'A localization QA tool for Kazakh ARB files, built by our team for the Grand Mobile case at Decentrathon 6.0.',
+    tech: 'Decentrathon 6.0 · Oct 2026 · team project · Python',
+    art: { custom: 'arb' },
+    links: [{ label: 'Source ↗', href: 'https://github.com/astmirzhan/Grand-Mobile-Decentrathon-6.0' }],
+  },
+  {
+    title: 'E-Prescription Platform',
+    about:
+      'Diploma project: EDS-signed electronic prescriptions for prescription-only medicines in Kazakhstan. A rotating QR at the pharmacy, and a prescription can never be dispensed twice.',
+    tech: 'Diploma · Astana IT University · team project · in progress',
+    art: { tone: 'screen', label: 'Rx', chips: ['EDS', 'QR', 'no reuse'] },
+    links: [
+      {
+        label: 'Source ↗',
+        href: 'https://github.com/astmirzhan/Development-of-centralized-electronic-medical-prescription-platform',
+      },
+    ],
+  },
+  {
+    title: 'Chill Pub',
+    about: 'Table booking and an AI administrator in WhatsApp for a restaurant.',
+    tech: 'TypeScript · Fastify · Prisma · React · PostgreSQL · private repo',
+    art: { tone: 'lime', label: 'Chill Pub', chips: ['booking', 'WhatsApp AI'] },
+    links: [],
+  },
+  {
+    title: 'Library Management System',
+    about: 'A full-stack library app with three roles: readers borrow and review books, librarians run loans, admins see the numbers.',
+    tech: 'Java · Spring MVC · Spring Security · PostgreSQL · Thymeleaf · JUnit 5',
+    art: { tone: 'paper', label: 'Library', chips: ['reader', 'librarian', 'admin'] },
+    links: [{ label: 'Source ↗', href: 'https://github.com/astmirzhan/Library-Management-System' }],
+  },
+  {
+    title: 'Catastrophic forgetting: full fine-tuning vs LoRA',
+    about: 'A research experiment on how much small LLMs forget after fine-tuning, comparing full fine-tuning with LoRA.',
+    tech: 'Research · Python · small LLMs',
+    art: { tone: 'lilac', label: 'FFT vs LoRA', chips: ['LLM', 'research'] },
+    links: [{ label: 'Source ↗', href: 'https://github.com/astmirzhan/Catastrophic-Forgetting-Fft-vs-Lora' }],
+  },
+  {
+    title: 'Onion Taxi',
+    about: 'A decentralized crowdfunding dApp with ERC-20 reward tokens, escrow, refunds, platform fees and DAO governance.',
+    tech: 'Team project · JavaScript · Solidity',
+    art: { tone: 'ink', label: 'Onion Taxi', chips: ['ERC-20', 'escrow', 'DAO'] },
+    links: [{ label: 'Source ↗', href: 'https://github.com/astmirzhan/Onion-Taxi' }],
+  },
+  {
+    title: 'CityFlow',
+    about: 'An offline walking-route planner for Android that fits the walk into your time and interests.',
+    tech: 'Kotlin · Android · offline',
+    art: { tone: 'lime', label: 'CityFlow', chips: ['offline', 'routes'] },
+    links: [{ label: 'Source ↗', href: 'https://github.com/astmirzhan/CityFlow' }],
+  },
+  {
+    title: 'FinPilot',
+    about: 'An Android portfolio tracker: assets, risk, diversification and allocation in one place.',
+    tech: 'Kotlin · Android',
+    art: { tone: 'screen', label: 'FinPilot', chips: ['assets', 'risk'] },
+    links: [{ label: 'Source ↗', href: 'https://github.com/astmirzhan/FinPilot' }],
+  },
+];
+
 export const STACK = [
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Go (learning)'] },
   { group: 'Frameworks', items: ['React', 'Next.js', 'Nest.js', 'React Native'] },

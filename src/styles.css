@@ -131,9 +131,19 @@ html[data-boot] .boot, .boot.is-on { display: flex; }
 .btn.dark, .btn.dark:hover { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--violet); }
 .btn.lilac, .btn.lilac:hover { background: var(--lilac); }
 
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.project { padding: 22px; border-right: 2px solid var(--ink); }
-.project:last-child { border-right: 0; }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project { padding: 22px; border-bottom: 2px solid var(--ink); }
+.project:nth-child(odd) { border-right: 2px solid var(--ink); }
+.p-art.gen { flex-direction: column; gap: 12px; }
+.p-art.gen strong { font: 700 38px/1 var(--pixel); }
+.p-art.gen .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 8px; }
+.p-art.gen .chips span { border: 2px solid var(--ink); background: var(--paper); color: var(--ink); padding: 1px 6px; font: 500 12px/1.4 var(--pixel); }
+.p-art.lime { background: var(--lime); }
+.p-art.lilac { background: var(--lilac); }
+.p-art.violet { background: var(--violet); color: var(--paper); }
+.p-art.ink { background: var(--ink); color: var(--lime); }
+.p-art.paper { background: var(--paper); }
+.p-art.screen { background: var(--screen); }
 .p-art { height: 130px; border: 3px solid var(--ink); margin-bottom: 14px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .p-art.k7 { background: var(--lime); font: 700 56px/1 var(--pixel); }
 .p-art.k7 span { position: absolute; border: 2px solid var(--ink); background: var(--paper); padding: 1px 6px; font: 500 12px/1.4 var(--pixel); }
@@ -193,8 +203,8 @@ html[data-boot] .boot, .boot.is-on { display: flex; }
   .wbtn.zoom { display: none; }
   .wbtn.close { width: 26px; height: 26px; top: 4px; }
   .pad { padding: 20px 18px 24px; }
-  .project { border-right: 0; border-bottom: 2px solid var(--ink); }
-  .project:last-child { border-bottom: 0; }
+  .projects { grid-template-columns: 1fr; }
+  .project, .project:nth-child(odd) { border-right: 0; }
   .btns.end { justify-content: flex-start; }
 }
 
