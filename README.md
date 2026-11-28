@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://macintsh.tech"><img src="https://img.shields.io/badge/▶_Open_Live_Site-macintsh.tech-e4f27a?style=for-the-badge&labelColor=111111" alt="Open the live site" /></a>
   <a href="https://macintsh.tech/Mirzhan_Myssyrgaliyev_CV.pdf"><img src="https://img.shields.io/badge/Download-CV_(PDF)-b9a4f7?style=for-the-badge&labelColor=111111" alt="Download CV" /></a>
+  <a href="https://github.com/astmirzhan/macintsh.tech/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/astmirzhan/macintsh.tech/ci.yml?branch=main&style=for-the-badge&label=CI&logo=githubactions&logoColor=white" alt="CI status" /></a>
 </p>
 
 <p align="center">
