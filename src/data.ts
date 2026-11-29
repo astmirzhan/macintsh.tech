@@ -109,6 +109,14 @@ export const PROJECTS: Project[] = [
     links: [{ label: 'Source & demo ↗', href: 'https://github.com/astmirzhan/BCC-Requirements-Validator' }],
   },
   {
+    title: 'CashGuard',
+    about:
+      'Finds cash-discipline violations in checkout camera video. A vision-language model answers yes/no questions per rule, and each finding comes with a timecode, evidence frames and the National Bank rule.',
+    tech: "ForteBank Datathon'26 · team Farmers · Python · FastAPI · Qwen2.5-VL · vLLM · Next.js",
+    art: { tone: 'ink', label: 'CashGuard', chips: ['10 rules', 'timecodes', 'on-premise'] },
+    links: [{ label: 'Source ↗', href: 'https://github.com/astmirzhan/CashGuard' }],
+  },
+  {
     title: 'K7 — your goal is a quest',
     about:
       'Turns a personal goal into a short quest. Pick three goals, get a quest map for your city, and meet people nearby starting the same thing. Co-op stages need a second person, so every badge is earned together.',
@@ -201,7 +209,7 @@ export const STACK = [
 export const HACKATHONS = [
   { name: 'Business Cup 2.0', note: '24-hour product hackathon at Nazarbayev University, 14–15 Nov 2026, by AIESEC in NU and Zimran' },
   { name: 'Decentrathon 6.0', note: 'Grand Mobile case, Oct 2026' },
-  { name: "Datathon'26", note: '17–18 Oct 2026, with ForteBank, DataSci and NU Impact Foundation' },
+  { name: "Datathon'26", note: '17–18 Oct 2026, with ForteBank, DataSci and NU Impact Foundation · built CashGuard' },
   { name: "Datasaur'26", note: '21–22 Feb 2026, with DataSci, Freedom Broker, NU Impact Foundation and Qazcode' },
   { name: 'Higgsfield.AI Prompt Engineering Competition', note: '2025' },
 ];
